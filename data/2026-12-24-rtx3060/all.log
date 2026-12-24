@@ -1,0 +1,97 @@
+=== GROUP main 2026年 12月 24日 木曜日 07:58:48 JST ===
+
+### gemma-4-E4B-it Q4_0 GPU1  /models/gemma-4-E4B-it-Q4_0.gguf gpus=device=1 ctx=8192 ngl=999 extra=None
+  loaded in 13.4s vram=[{'gpu': 0, 'vram_mib': 6903, 'temp_c': 33, 'power_w': 17.61}, {'gpu': 1, 'vram_mib': 3439, 'temp_c': 37, 'power_w': 36.77}]
+  speed_en: ttft=0.197s tok/s=78.69 ptok=35 ctok=400
+  summary_ja: ttft=0.184s tok/s=78.64 ptok=424 ctok=73
+  writing_ja: ttft=0.09s tok/s=78.52 ptok=73 ctok=231
+  code_ja: ttft=0.065s tok/s=78.2 ptok=61 ctok=355
+
+### Qwen3.5-9B Q4_K_M GPU1  /models/Qwen3.5-9B-Q4_K_M.gguf gpus=device=1 ctx=8192 ngl=999 extra=None
+  loaded in 22.4s vram=[{'gpu': 0, 'vram_mib': 6903, 'temp_c': 32, 'power_w': 17.6}, {'gpu': 1, 'vram_mib': 5561, 'temp_c': 38, 'power_w': 44.67}]
+  speed_en: ttft=0.152s tok/s=55.28 ptok=38 ctok=400
+  summary_ja: ttft=0.363s tok/s=55.73 ptok=417 ctok=82
+  writing_ja: ttft=0.18s tok/s=55.51 ptok=74 ctok=175
+  code_ja: ttft=0.168s tok/s=55.33 ptok=61 ctok=196
+
+### Qwen3-14B Q4_K_M GPU1  /models/Qwen3-14B-Q4_K_M.gguf gpus=device=1 ctx=8192 ngl=999 extra=None
+  loaded in 52.8s vram=[{'gpu': 0, 'vram_mib': 6903, 'temp_c': 32, 'power_w': 17.6}, {'gpu': 1, 'vram_mib': 9871, 'temp_c': 39, 'power_w': 46.94}]
+  speed_en: ttft=0.067s tok/s=35.47 ptok=38 ctok=400
+  summary_ja: ttft=0.509s tok/s=35.41 ptok=508 ctok=106
+  writing_ja: ttft=0.171s tok/s=35.64 ptok=84 ctok=178
+  code_ja: ttft=0.122s tok/s=35.6 ptok=73 ctok=198
+
+### Qwen3.8-27B Q4_0 dual split3,7  /models/Qwen3.8-27B-Q4_0.gguf gpus=all ctx=8192 ngl=999 extra=['--tensor-split', '3,7']
+  loaded in 53.4s vram=[{'gpu': 0, 'vram_mib': 11735, 'temp_c': 35, 'power_w': 44.16}, {'gpu': 1, 'vram_mib': 11091, 'temp_c': 36, 'power_w': 47.78}]
+  speed_en: ttft=0.465s tok/s=19.93 ptok=38 ctok=400
+  summary_ja: ttft=1.053s tok/s=20.09 ptok=417 ctok=76
+  writing_ja: ttft=0.516s tok/s=20.02 ptok=74 ctok=153
+  code_ja: ttft=0.483s tok/s=19.97 ptok=61 ctok=225
+
+WROTE /home/masataka/note-llm-bench/results-main.json
+=== GROUP main DONE 2026年 12月 24日 木曜日 08:03:11 JST ===
+=== GROUP ctx 2026年 12月 24日 木曜日 08:03:11 JST ===
+
+### Qwen3.5-9B ctx-length
+  target=500 ptok=578 ttft=0.445s tok/s=55.37
+  target=2000 ptok=2210 ttft=1.2s tok/s=55.17
+  target=6000 ptok=6732 ttft=2.79s tok/s=53.73
+  target=16000 ptok=18117 ttft=6.927s tok/s=50.95
+
+WROTE /home/masataka/note-llm-bench/results-ctx.json
+=== GROUP ctx DONE 2026年 12月 24日 木曜日 08:03:35 JST ===
+=== GROUP extra 2026年 12月 24日 木曜日 08:03:35 JST ===
+
+### llm-jp-3-8x1.8b-instruct3 Q4_K_S GPU1 (Japanese)  /models2/llm-jp-3-8x1.8b-instruct3-Q4_K_S.gguf gpus=device=1 ctx=8192 ngl=999 extra=None
+  loaded in 5.7s vram=[{'gpu': 0, 'vram_mib': 215, 'temp_c': 38, 'power_w': 18.02}, {'gpu': 1, 'vram_mib': 6983, 'temp_c': 44, 'power_w': 44.21}]
+  speed_en: ttft=0.053s tok/s=143.55 ptok=53 ctok=400
+  summary_ja: ttft=0.179s tok/s=140.85 ptok=391 ctok=222
+  writing_ja: ttft=0.146s tok/s=147.39 ptok=80 ctok=57
+  code_ja: ttft=0.078s tok/s=144.53 ptok=78 ctok=279
+
+### lightblue-DeepSeek-R1-Distill-Qwen-7B-Japanese Q4_0 GPU1  /models2/lightblue-DeepSeek-R1-Distill-Qwen-7B-Japanese-Q4_0.gguf gpus=device=1 ctx=8192 ngl=999 extra=None
+  loaded in 5.0s vram=[{'gpu': 0, 'vram_mib': 215, 'temp_c': 37, 'power_w': 18.05}, {'gpu': 1, 'vram_mib': 4803, 'temp_c': 43, 'power_w': 43.98}]
+  speed_en: ttft=Nones tok/s=None ptok=29 ctok=400
+  summary_ja: ttft=Nones tok/s=None ptok=499 ctok=300
+  writing_ja: ttft=1.697s tok/s=147.36 ptok=75 ctok=228
+  code_ja: ttft=4.235s tok/s=143.35 ptok=64 ctok=600
+
+### qwen2.5-coder-14b-instruct Q4_K_M GPU1  /models2/qwen2.5-coder-14b-instruct-q4_k_m.gguf gpus=device=1 ctx=8192 ngl=999 extra=None
+  loaded in 8.8s vram=[{'gpu': 0, 'vram_mib': 215, 'temp_c': 36, 'power_w': 17.88}, {'gpu': 1, 'vram_mib': 10097, 'temp_c': 47, 'power_w': 49.74}]
+  speed_en: ttft=0.06s tok/s=34.48 ptok=55 ctok=400
+  summary_ja: ttft=0.541s tok/s=34.31 ptok=525 ctok=135
+  writing_ja: ttft=0.19s tok/s=34.69 ptok=101 ctok=157
+  code_ja: ttft=0.129s tok/s=34.56 ptok=90 ctok=207
+
+### Ornith-1.5-35B-A3B Q4_K_M dual split3,7 cpu-moe  /models2/Ornith-1.5-35B-A3B-Q4_K_M.gguf gpus=all ctx=8192 ngl=999 extra=['--tensor-split', '3,7', '--cpu-moe']
+  loaded in 15.5s vram=[{'gpu': 0, 'vram_mib': 1165, 'temp_c': 38, 'power_w': 38.73}, {'gpu': 1, 'vram_mib': 1495, 'temp_c': 43, 'power_w': 38.1}]
+  speed_en: ttft=1.085s tok/s=36.63 ptok=38 ctok=400
+  summary_ja: ttft=2.015s tok/s=37.11 ptok=417 ctok=95
+  writing_ja: ttft=1.272s tok/s=37.09 ptok=74 ctok=100
+  code_ja: ttft=1.147s tok/s=37.41 ptok=61 ctok=255
+
+WROTE /home/masataka/note-llm-bench/results-extra.json
+=== GROUP extra DONE 2026年 12月 24日 木曜日 08:05:55 JST ===
+=== GROUP dl 2026年 12月 24日 木曜日 08:05:55 JST ===
+Qwen3.5-9B-GGUF Q8 files: ['Qwen3.5-9B-Q8_0.gguf']
+  download https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-Q8_0.gguf
+Qwen3-8B-GGUF Q4_K_M files: ['Qwen3-8B-Q4_K_M.gguf']
+  download https://huggingface.co/unsloth/Qwen3-8B-GGUF/resolve/main/Qwen3-8B-Q4_K_M.gguf
+
+### Qwen3.5-9B-Q8_0.gguf GPU1 (downloaded)  /models3/Qwen3.5-9B-Q8_0.gguf gpus=device=1 ctx=8192 ngl=999 extra=None
+  loaded in 56.8s vram=[{'gpu': 0, 'vram_mib': 215, 'temp_c': 35, 'power_w': 17.77}, {'gpu': 1, 'vram_mib': 8745, 'temp_c': 36, 'power_w': 44.46}]
+  speed_en: ttft=0.168s tok/s=36.23 ptok=38 ctok=400
+  summary_ja: ttft=0.418s tok/s=36.55 ptok=417 ctok=80
+  writing_ja: ttft=0.184s tok/s=36.33 ptok=74 ctok=182
+  code_ja: ttft=0.175s tok/s=36.29 ptok=61 ctok=250
+
+### Qwen3-8B-Q4_K_M.gguf GPU1 (downloaded)  /models3/Qwen3-8B-Q4_K_M.gguf gpus=device=1 ctx=8192 ngl=999 extra=None
+  loaded in 3.5s vram=[{'gpu': 0, 'vram_mib': 215, 'temp_c': 34, 'power_w': 17.92}, {'gpu': 1, 'vram_mib': 5999, 'temp_c': 42, 'power_w': 45.47}]
+  speed_en: ttft=0.043s tok/s=62.05 ptok=38 ctok=400
+  summary_ja: ttft=0.312s tok/s=61.63 ptok=508 ctok=131
+  writing_ja: ttft=0.126s tok/s=62.48 ptok=84 ctok=178
+  code_ja: ttft=0.082s tok/s=62.5 ptok=73 ctok=186
+
+WROTE /home/masataka/note-llm-bench/results-dl.json
+=== GROUP dl DONE 2026年 12月 24日 木曜日 08:10:24 JST ===
+ALL_DONE

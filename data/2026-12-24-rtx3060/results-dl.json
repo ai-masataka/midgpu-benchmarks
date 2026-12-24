@@ -1,0 +1,337 @@
+{
+ "group": "dl",
+ "started_at": "2026-12-24 08:05:55 JST",
+ "gpu_before_all": [
+  {
+   "gpu": 0,
+   "vram_mib": 215,
+   "temp_c": 41,
+   "power_w": 37.58
+  },
+  {
+   "gpu": 1,
+   "vram_mib": 146,
+   "temp_c": 40,
+   "power_w": 29.8
+  }
+ ],
+ "records": [
+  {
+   "label": "Qwen3.5-9B-Q8_0.gguf GPU1 (downloaded)",
+   "model_path": "/models3/Qwen3.5-9B-Q8_0.gguf",
+   "gpus": "device=1",
+   "ctx": 8192,
+   "ngl": 999,
+   "extra": null,
+   "vram_before": [
+    {
+     "gpu": 0,
+     "vram_mib": 215,
+     "temp_c": 35,
+     "power_w": 17.87
+    },
+    {
+     "gpu": 1,
+     "vram_mib": 146,
+     "temp_c": 33,
+     "power_w": 13.55
+    }
+   ],
+   "load_s": 56.8,
+   "started": true,
+   "vram_loaded": [
+    {
+     "gpu": 0,
+     "vram_mib": 215,
+     "temp_c": 35,
+     "power_w": 17.77
+    },
+    {
+     "gpu": 1,
+     "vram_mib": 8745,
+     "temp_c": 36,
+     "power_w": 44.46
+    }
+   ],
+   "tasks": {
+    "speed_en": {
+     "ttft_s": 0.168,
+     "total_s": 11.209,
+     "prompt_tokens": 38,
+     "completion_tokens": 400,
+     "gen_tok_s": 36.23,
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 38,
+      "prompt_ms": 90.721,
+      "prompt_per_token_ms": 2.3873947368421056,
+      "prompt_per_second": 418.8666350679556,
+      "predicted_n": 400,
+      "predicted_ms": 11040.847,
+      "predicted_per_token_ms": 27.67129573934837,
+      "predicted_per_second": 36.13853176300695
+     },
+     "output": "The history of the personal computer (PC) is a narrative of rapid evolution, transforming from room-sized mainframes into the ubiquitous, pocket-sized devices that define modern life. This journey began in the mid-1970s, a period often referred to as the \"birth\" of the PC era. Before this, computing was the exclusive domain of governments and large corporations, housed in climate-controlled rooms and operated by specialized teams. The breakthrough came when hobbyists and engineers realized that microprocessors could be miniaturized enough to fit on a desktop.\n\nThe story truly ignited in 1975 with the Altair 8800, a kit-based computer that sparked the imagination of enthusiasts like Steve Wozniak and Steve Jobs. While the Altair lacked a keyboard or screen, it proved that a general-purpose computer could exist outside of institutional walls. This led to the creation of the Apple I and II in 1976 and 1977, which introduced user-friendly interfaces and made computing accessible to the average consumer. However, the market remained fragmented until 1981, when IBM entered the fray with the IBM PC. By leveraging open architecture and standard software, IBM set the industry standard, creating a platform upon which countless clones could be built. This era solidified the PC as a viable tool for business and education, not just a toy for hobbyists.\n\nThe 1980s and early 1990s were defined by the rise of graphical user interfaces (GUIs) and the proliferation of software. Microsoft's Windows operating system democratized computer usage, allowing non-technical users to navigate menus and icons rather than typing complex code. Simultaneously, the introduction of the World Wide Web in the early 1990s connected these isolated machines into a global network, fundamentally altering how information was accessed and shared. The PC had evolved from a standalone calculator into a communication hub.\n\nAs the"
+    },
+    "summary_ja": {
+     "ttft_s": 0.418,
+     "total_s": 2.607,
+     "prompt_tokens": 417,
+     "completion_tokens": 80,
+     "gen_tok_s": 36.55,
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 417,
+      "prompt_ms": 331.736,
+      "prompt_per_token_ms": 0.7955299760191846,
+      "prompt_per_second": 1257.0236573660984,
+      "predicted_n": 80,
+      "predicted_ms": 2188.871,
+      "predicted_per_token_ms": 27.707227848101265,
+      "predicted_per_second": 36.09166552071821
+     },
+     "output": "ローカル LLM は外部送信や課金リスクがなく、社内文書や個人メモの処理に安心感をもたらす。\nただし、VRAM 容量に制約され、量子化や GPU 性能が速度とモデルサイズを決定する。\n用途と機材のバランスが取れれば、月額費用なしで実用的な AI 利用が可能となる。"
+    },
+    "writing_ja": {
+     "ttft_s": 0.184,
+     "total_s": 5.194,
+     "prompt_tokens": 74,
+     "completion_tokens": 182,
+     "gen_tok_s": 36.33,
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 74,
+      "prompt_ms": 100.816,
+      "prompt_per_token_ms": 1.3623783783783785,
+      "prompt_per_second": 734.0104745278527,
+      "predicted_n": 182,
+      "predicted_ms": 5010.171,
+      "predicted_per_token_ms": 27.68050276243094,
+      "predicted_per_second": 36.12651145040758
+     },
+     "output": "「RTX 3060 じゃ、ローカル LLM はただの玩具に過ぎない」と思っていた頃、私は期待を捨てていました。しかし、最近試した結果、その常識は完全に覆されました。8GB の VRAM を持つこの中級者向け GPU 上で、70 バイトモデルを流暢に動作させることが可能だったのです。推論速度は驚くほど速く、チャットボットとしての応答性も実用的なレベルまで達しています。自宅の PC で、プライバシーを守りながら、無料で高品質な AI を日常に組み込むことが、想像以上に簡単で楽しい体験だったことに気づきました。今回は、私が実際に検証した具体的な設定と、なぜ RTX 3060 が「コスパ最強の AI 入門機」と呼ばれるのかを、初心者の方にもわかりやすく解説します。"
+    },
+    "code_ja": {
+     "ttft_s": 0.175,
+     "total_s": 7.063,
+     "prompt_tokens": 61,
+     "completion_tokens": 250,
+     "gen_tok_s": 36.29,
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 61,
+      "prompt_ms": 95.867,
+      "prompt_per_token_ms": 1.5715901639344263,
+      "prompt_per_second": 636.298204804573,
+      "predicted_n": 250,
+      "predicted_ms": 6888.366,
+      "predicted_per_token_ms": 27.66412048192771,
+      "predicted_per_second": 36.147905032920725
+     },
+     "output": "```python\nfrom typing import List, TypeVar\n\nT = TypeVar('T')\n\ndef unique_in_order(items: List[T]) -> List[T]:\n    \"\"\"\n    文字列のリスト（または任意の要素のリスト）から重複を取り除き、\n    最初に現れた順序を保ったまま返す関数。\n    \"\"\"\n    seen: set[T] = set()\n    result: List[T] = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result\n\n# テストコード\nif __name__ == \"__main__\":\n    test_cases = [\n        [\"a\", \"b\", \"c\", \"a\", \"b\"],\n        [1, 2, 2, 3, 1, 4],\n        [],\n        [\"x\", \"x\", \"x\"],\n        [\"python\", \"is\", \"awesome\", \"python\"]\n    ]\n    \n    for i, case in enumerate(test_cases, 1):\n        print(f\"テスト{i}: {case} -> {unique_in_order(case)}\")\n```"
+    }
+   },
+   "max_vram_mib": {
+    "0": 215,
+    "1": 8749
+   },
+   "max_temp_c": {
+    "0": 35,
+    "1": 55
+   },
+   "max_power_w": {
+    "0": 17.92,
+    "1": 140.22
+   },
+   "vram_after_stop": [
+    {
+     "gpu": 0,
+     "vram_mib": 215,
+     "temp_c": 34,
+     "power_w": 17.86
+    },
+    {
+     "gpu": 1,
+     "vram_mib": 146,
+     "temp_c": 42,
+     "power_w": 29.29
+    }
+   ]
+  },
+  {
+   "label": "Qwen3-8B-Q4_K_M.gguf GPU1 (downloaded)",
+   "model_path": "/models3/Qwen3-8B-Q4_K_M.gguf",
+   "gpus": "device=1",
+   "ctx": 8192,
+   "ngl": 999,
+   "extra": null,
+   "vram_before": [
+    {
+     "gpu": 0,
+     "vram_mib": 215,
+     "temp_c": 34,
+     "power_w": 17.86
+    },
+    {
+     "gpu": 1,
+     "vram_mib": 146,
+     "temp_c": 42,
+     "power_w": 29.29
+    }
+   ],
+   "load_s": 3.5,
+   "started": true,
+   "vram_loaded": [
+    {
+     "gpu": 0,
+     "vram_mib": 215,
+     "temp_c": 34,
+     "power_w": 17.92
+    },
+    {
+     "gpu": 1,
+     "vram_mib": 5999,
+     "temp_c": 42,
+     "power_w": 45.47
+    }
+   ],
+   "tasks": {
+    "speed_en": {
+     "ttft_s": 0.043,
+     "total_s": 6.489,
+     "prompt_tokens": 38,
+     "completion_tokens": 400,
+     "gen_tok_s": 62.05,
+     "timings": {
+      "cache_n": 3,
+      "prompt_n": 35,
+      "prompt_ms": 35.271,
+      "prompt_per_token_ms": 1.0077428571428573,
+      "prompt_per_second": 992.3166340619772,
+      "predicted_n": 400,
+      "predicted_ms": 6446.315,
+      "predicted_per_token_ms": 16.156177944862154,
+      "predicted_per_second": 61.89582730598799
+     },
+     "output": "The history of personal computers (PCs) is a story of innovation, competition, and transformation that has reshaped the modern world. The concept of a computer that could be used by individuals rather than just large institutions began to take shape in the 1960s and 1970s. Early computers were massive, expensive, and required specialized knowledge to operate. However, the development of microprocessors in the early 1970s laid the foundation for the personal computer revolution.\n\nIn 1971, Intel introduced the first commercially successful microprocessor, the Intel 4004, which enabled the creation of smaller, more affordable computing devices. This technological breakthrough paved the way for the first personal computers. One of the earliest examples was the Altair 8800, released in 1975 by MITS. Though rudimentary, it was a significant milestone as it was the first microcomputer available for purchase by hobbyists and enthusiasts.\n\nThe 1977 saw the introduction of the first mass-produced personal computers. Apple Computer, founded by Steve Jobs and Steve Wozniak, launched the Apple II in that year. It featured color graphics, a keyboard, and software that made it accessible to non-technical users. The Apple II was a commercial success and helped establish the personal computer as a viable consumer product.\n\nMeanwhile, in 1977, Commodore introduced the Commodore PET, and Tandy Corporation released the TRS-80, both of which contributed to the growing market. However, it was the release of the IBM PC in 1981 that marked a turning point. IBM, a company known for mainframes and business computers, entered the personal computer market with a machine that was compatible with third-party software and hardware. This openness led to the creation of a thriving ecosystem of developers and manufacturers, which further accelerated the growth of the PC industry.\n\nThe 1980"
+    },
+    "summary_ja": {
+     "ttft_s": 0.312,
+     "total_s": 2.437,
+     "prompt_tokens": 508,
+     "completion_tokens": 131,
+     "gen_tok_s": 61.63,
+     "timings": {
+      "cache_n": 3,
+      "prompt_n": 505,
+      "prompt_ms": 256.902,
+      "prompt_per_token_ms": 0.5087168316831683,
+      "prompt_per_second": 1965.730122770551,
+      "predicted_n": 131,
+      "predicted_ms": 2125.827,
+      "predicted_per_token_ms": 16.352515384615387,
+      "predicted_per_second": 61.15267140740991
+     },
+     "output": "ローカルLLMはクラウドを使わず、自前のPCやサーバーで大規模言語モデルを動かす方法で、データ漏洩のリスクが低く、コストも節約できる。ただし、モデルのサイズはグラフィックボードのVRAMに制約され、量子化技術でサイズを減らすが品質が落ちる可能性がある。日常的な文章作成には十分だが、長文処理にはコンテキスト長とVRAMの注意が必要。用途と機材が合えば、月額料金なしで使い続ける魅力がある。"
+    },
+    "writing_ja": {
+     "ttft_s": 0.126,
+     "total_s": 2.975,
+     "prompt_tokens": 84,
+     "completion_tokens": 178,
+     "gen_tok_s": 62.48,
+     "timings": {
+      "cache_n": 3,
+      "prompt_n": 81,
+      "prompt_ms": 55.209,
+      "prompt_per_token_ms": 0.6815925925925926,
+      "prompt_per_second": 1467.1520947671577,
+      "predicted_n": 178,
+      "predicted_ms": 2848.775,
+      "predicted_per_token_ms": 16.094774011299435,
+      "predicted_per_second": 62.13196900422111
+     },
+     "output": "最近、自宅のPCでAIを実際に動かしてみる機会が増えた。特に、RTX 3060搭載のGPUを備えたPCでは、ローカルで動作するLLM（大規模言語モデル）を試すことができ、想像以上に実用的な結果を得ることができた。以前は、高性能なGPUやクラウド環境が必要だと考えていたが、RTX 3060さえあれば、自宅で簡単にAIモデルを起動し、自然言語処理やテキスト生成などを行うことが可能だ。この記事では、RTX 3060でローカルLLMを実際に試した体験を紹介し、自宅PCでAIを活用するためのヒントやポイントを共有したい。"
+    },
+    "code_ja": {
+     "ttft_s": 0.082,
+     "total_s": 3.058,
+     "prompt_tokens": 73,
+     "completion_tokens": 186,
+     "gen_tok_s": 62.5,
+     "timings": {
+      "cache_n": 3,
+      "prompt_n": 70,
+      "prompt_ms": 48.435,
+      "prompt_per_token_ms": 0.6919285714285714,
+      "prompt_per_second": 1445.2358831423558,
+      "predicted_n": 186,
+      "predicted_ms": 2975.86,
+      "predicted_per_token_ms": 16.08572972972973,
+      "predicted_per_second": 62.16690301291055
+     },
+     "output": "```python\nfrom typing import List\n\ndef unique_in_order(sequence: List[str]) -> List[str]:\n    \"\"\"文字列のリストから重複を取り除き、最初に現れた順序を保ったまま返す。\"\"\"\n    result = []\n    for item in sequence:\n        if not result or item != result[-1]:\n            result.append(item)\n    return result\n\n# テストコード\nif __name__ == \"__main__\":\n    assert unique_in_order([\"a\", \"a\", \"b\", \"b\", \"c\"]) == [\"a\", \"b\", \"c\"]\n    assert unique_in_order([\"a\", \"b\", \"c\"]) == [\"a\", \"b\", \"c\"]\n    assert unique_in_order([\"a\", \"a\", \"a\"]) == [\"a\"]\n    assert unique_in_order([]) == []\n    print(\"すべてのテストが通過しました。\")\n```"
+    }
+   },
+   "max_vram_mib": {
+    "0": 215,
+    "1": 6007
+   },
+   "max_temp_c": {
+    "0": 34,
+    "1": 56
+   },
+   "max_power_w": {
+    "0": 18.1,
+    "1": 140.79
+   },
+   "vram_after_stop": [
+    {
+     "gpu": 0,
+     "vram_mib": 215,
+     "temp_c": 34,
+     "power_w": 18.01
+    },
+    {
+     "gpu": 1,
+     "vram_mib": 146,
+     "temp_c": 44,
+     "power_w": 36.53
+    }
+   ]
+  }
+ ],
+ "downloads": [
+  {
+   "repo": "unsloth/Qwen3.5-9B-GGUF",
+   "file": "Qwen3.5-9B-Q8_0.gguf",
+   "path": "/home/masataka/note-llm-bench/dl/Qwen3.5-9B-Q8_0.gguf",
+   "size_bytes": 9527502048,
+   "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-Q8_0.gguf",
+   "download_s": 103.7
+  },
+  {
+   "repo": "unsloth/Qwen3-8B-GGUF",
+   "file": "Qwen3-8B-Q4_K_M.gguf",
+   "path": "/home/masataka/note-llm-bench/dl/Qwen3-8B-Q4_K_M.gguf",
+   "size_bytes": 5027784512,
+   "url": "https://huggingface.co/unsloth/Qwen3-8B-GGUF/resolve/main/Qwen3-8B-Q4_K_M.gguf",
+   "download_s": 53.5
+  }
+ ],
+ "gpu_after_all": [
+  {
+   "gpu": 0,
+   "vram_mib": 215,
+   "temp_c": 34,
+   "power_w": 17.95
+  },
+  {
+   "gpu": 1,
+   "vram_mib": 146,
+   "temp_c": 44,
+   "power_w": 36.53
+  }
+ ],
+ "finished_at": "2026-12-24 08:10:24 JST"
+}

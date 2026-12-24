@@ -1,0 +1,17 @@
+# Model files are large and have their own licenses. Never commit them.
+*.gguf
+*.safetensors
+*.bin
+models/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/

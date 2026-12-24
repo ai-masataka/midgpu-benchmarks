@@ -1,0 +1,15 @@
+date,model,quant,gpu_config,condition,ctx,vram_gb,load_s,avg_decode_tok_s,ttft_summary_s,est_300chars_s,max_temp_c,max_power_w,notes
+2026-12-24,gemma-4-E4B-it,Q4_0,RTX 3060 12GB x1,coexist,8192,3.4,13.4,78.5,0.18,2.2,53,140.0,
+2026-12-24,Qwen3.5-9B,Q4_K_M,RTX 3060 12GB x1,coexist,8192,5.6,22.4,55.5,0.36,3.3,53,140.2,
+2026-12-24,Qwen3-8B,Q4_K_M,RTX 3060 12GB x1,coexist,8192,6.0,3.5,62.2,0.31,3.4,56,140.8,downloaded for comparison (unsloth/Qwen3-8B-GGUF)
+2026-12-24,Qwen3.5-9B,Q8_0,RTX 3060 12GB x1,coexist,8192,8.7,56.8,36.3,0.42,4.7,55,140.2,downloaded for comparison (unsloth/Qwen3.5-9B-GGUF)
+2026-12-24,Qwen3-14B,Q4_K_M,RTX 3060 12GB x1,coexist,8192,9.9,52.8,35.5,0.51,6.3,54,140.3,code task output was incorrect
+2026-12-24,qwen2.5-coder-14b-instruct,Q4_K_M,RTX 3060 12GB x1,coexist,8192,10.1,8.8,34.5,0.54,6.0,59,140.7,
+2026-12-24,Qwen3.8-27B,Q4_0,RTX 3060 12GB x2 tensor-split 3:7,coexist,8192,11.7+11.1,53.4,20.0,1.05,9.1,54,124.5,co-resident ComfyUI VRAM (6.9GB on GPU0) was gone after this run
+2026-12-24,Ornith-1.5-35B-A3B,Q4_K_M,RTX 3060 12GB x2 + CPU MoE (--cpu-moe),coexist,8192,1.2+1.5,15.5,37.1,2.02,5.9,44,61.8,
+2026-12-24,llm-jp-3-8x1.8b-instruct3,Q4_K_S,RTX 3060 12GB x1,coexist,8192,7.0,5.7,144.1,0.18,1.2,56,140.6,ignored summary instructions; template tokens leaked into output
+2026-12-24,lightblue-DeepSeek-R1-Distill-Qwen-7B-Japanese,Q4_0,RTX 3060 12GB x1,coexist,8192,4.8,5.0,145.4,,4.6,58,140.7,empty output on 2 of 4 tasks; average over remaining 2 tasks
+2026-12-24,Qwen3.5-9B,Q4_K_M,RTX 3060 12GB x1 (GPU0),clean,8192,5.4,15.4,55.1,0.37,3.3,54,140.7,clean re-run; ComfyUI not running
+2026-12-24,Qwen3-14B,Q4_K_M,RTX 3060 12GB x1 (GPU0),clean,8192,9.7,54.2,35.3,0.52,6.3,53,140.4,clean re-run; ComfyUI not running
+2026-12-24,Qwen3.8-27B,Q4_0,RTX 3060 12GB x2 tensor-split 3:7,clean,8192,4.8+11.0,107.6,20.0,1.07,9.1,57,124.7,clean re-run; total VRAM 15.8GB (coexist run total 22.8GB included about 6.9GB ComfyUI)
+2026-12-24,Qwen3.8-27B,Q4_0,RTX 3060 12GB x2 tensor-split 1:1,clean,8192,7.7+8.1,5.4,20.1,1.06,9.1,58,110.2,clean re-run; ComfyUI not running

@@ -1,0 +1,165 @@
+{
+ "group": "ctx",
+ "started_at": "2026-12-24 08:03:11 JST",
+ "gpu_before_all": [
+  {
+   "gpu": 0,
+   "vram_mib": 215,
+   "temp_c": 41,
+   "power_w": 33.88
+  },
+  {
+   "gpu": 1,
+   "vram_mib": 146,
+   "temp_c": 43,
+   "power_w": 24.83
+  }
+ ],
+ "records": [
+  {
+   "label": "Qwen3.5-9B ctx-length",
+   "vram_before": [
+    {
+     "gpu": 0,
+     "vram_mib": 215,
+     "temp_c": 41,
+     "power_w": 33.88
+    },
+    {
+     "gpu": 1,
+     "vram_mib": 146,
+     "temp_c": 43,
+     "power_w": 24.83
+    }
+   ],
+   "load_s": 2.8,
+   "started": true,
+   "vram_loaded": [
+    {
+     "gpu": 0,
+     "vram_mib": 215,
+     "temp_c": 40,
+     "power_w": 19.71
+    },
+    {
+     "gpu": 1,
+     "vram_mib": 6353,
+     "temp_c": 44,
+     "power_w": 46.64
+    }
+   ],
+   "sentence_tokens": 29,
+   "points": [
+    {
+     "ttft_s": 0.445,
+     "total_s": 1.961,
+     "prompt_tokens": 578,
+     "completion_tokens": 84,
+     "gen_tok_s": 55.37,
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 578,
+      "prompt_ms": 370.07,
+      "prompt_per_token_ms": 0.6402595155709342,
+      "prompt_per_second": 1561.8666738725105,
+      "predicted_n": 84,
+      "predicted_ms": 1517.02,
+      "predicted_per_token_ms": 18.27734939759036,
+      "predicted_per_second": 54.71252850984166
+     },
+     "target_prompt_tokens": 500,
+     "output_head": "確認しました\n\nローカル LLM は、データを外部サーバーに送信せず自機で処理するため、プライバシー保護とセキュリティが強化されます。また、通信遅延がなくなることで応答速度が向上し、オフライン環境でも利用可能です。さらに、API 利用料がかからないため、長期的なコスト削減や、自らのデータでモデルを微調整する柔軟性も得られます。"
+    },
+    {
+     "ttft_s": 1.2,
+     "total_s": 2.614,
+     "prompt_tokens": 2210,
+     "completion_tokens": 78,
+     "gen_tok_s": 55.17,
+     "timings": {
+      "cache_n": 62,
+      "prompt_n": 2148,
+      "prompt_ms": 1186.006,
+      "prompt_per_token_ms": 0.5521443202979516,
+      "prompt_per_second": 1811.120685730089,
+      "predicted_n": 78,
+      "predicted_ms": 1413.958,
+      "predicted_per_token_ms": 18.36309090909091,
+      "predicted_per_second": 54.457063081081614
+     },
+     "target_prompt_tokens": 2000,
+     "output_head": "確認しました\n\nローカル LLM は、データを自機で処理するため通信遅延がなく、初回応答が極めて速いです。また、生成速度も安定しており、外部サーバーへの依存がないためプライバシー保護やセキュリティ面でも優れています。VRAM 使用量を把握することで、自身の環境に最適なモデルサイズを選定し、効率的な運用が可能になります。"
+    },
+    {
+     "ttft_s": 2.79,
+     "total_s": 4.372,
+     "prompt_tokens": 6732,
+     "completion_tokens": 85,
+     "gen_tok_s": 53.73,
+     "timings": {
+      "cache_n": 1694,
+      "prompt_n": 5038,
+      "prompt_ms": 2758.791,
+      "prompt_per_token_ms": 0.5475964668519254,
+      "prompt_per_second": 1826.1622573076395,
+      "predicted_n": 85,
+      "predicted_ms": 1581.833,
+      "predicted_per_token_ms": 18.83134523809524,
+      "predicted_per_second": 53.102950817184876
+     },
+     "target_prompt_tokens": 6000,
+     "output_head": "確認しました\n\nローカルLLM はデータが自機に保存されるため、プライバシー保護とセキュリティが確実です。通信コストが不要で、オフライン環境でも利用可能です。また、自社のデータで微調整（ファインチューニング）することで、組織固有の文脈に最適化された高品質な回答を生成でき、長期的な運用コストの削減にも寄与します。"
+    },
+    {
+     "ttft_s": 6.927,
+     "total_s": 8.183,
+     "prompt_tokens": 18117,
+     "completion_tokens": 64,
+     "gen_tok_s": 50.95,
+     "timings": {
+      "cache_n": 6216,
+      "prompt_n": 11901,
+      "prompt_ms": 6857.508,
+      "prompt_per_token_ms": 0.5762127552306529,
+      "prompt_per_second": 1735.4700862179088,
+      "predicted_n": 64,
+      "predicted_ms": 1255.926,
+      "predicted_per_token_ms": 19.935333333333332,
+      "predicted_per_second": 50.162191084506574
+     },
+     "target_prompt_tokens": 16000,
+     "output_head": "確認しました\n\nローカル LLM は、データを自機で処理するため、通信遅延がなく即座に回答できます。また、インターネット接続が不要で、プライバシーが守れる点が利点です。さらに、API 制限やコストがかからず、24 時間稼働も可能です。"
+    }
+   ],
+   "vram_after_stop": [
+    {
+     "gpu": 0,
+     "vram_mib": 215,
+     "temp_c": 39,
+     "power_w": 18.11
+    },
+    {
+     "gpu": 1,
+     "vram_mib": 146,
+     "temp_c": 48,
+     "power_w": 39.39
+    }
+   ]
+  }
+ ],
+ "gpu_after_all": [
+  {
+   "gpu": 0,
+   "vram_mib": 215,
+   "temp_c": 39,
+   "power_w": 18.11
+  },
+  {
+   "gpu": 1,
+   "vram_mib": 146,
+   "temp_c": 47,
+   "power_w": 39.39
+  }
+ ],
+ "finished_at": "2026-12-24 08:03:35 JST"
+}

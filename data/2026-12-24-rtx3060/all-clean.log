@@ -1,0 +1,31 @@
+
+### Qwen3.5-9B Q4_K_M GPU0 clean  /models/Qwen3.5-9B-Q4_K_M.gguf gpus=device=0 ctx=8192 ngl=999 extra=None
+  loaded in 15.4s vram=[{'gpu': 0, 'vram_mib': 5419, 'temp_c': 38, 'power_w': 49.82}, {'gpu': 1, 'vram_mib': 30, 'temp_c': 35, 'power_w': 13.84}]
+  speed_en: ttft=0.163s tok/s=54.91 ptok=38 ctok=400
+  summary_ja: ttft=0.373s tok/s=55.29 ptok=417 ctok=82
+  writing_ja: ttft=0.188s tok/s=55.12 ptok=74 ctok=175
+  code_ja: ttft=0.175s tok/s=55.02 ptok=61 ctok=196
+
+### Qwen3-14B Q4_K_M GPU0 clean  /models/Qwen3-14B-Q4_K_M.gguf gpus=device=0 ctx=8192 ngl=999 extra=None
+  loaded in 54.2s vram=[{'gpu': 0, 'vram_mib': 9729, 'temp_c': 33, 'power_w': 53.65}, {'gpu': 1, 'vram_mib': 30, 'temp_c': 35, 'power_w': 13.72}]
+  speed_en: ttft=0.066s tok/s=35.24 ptok=38 ctok=400
+  summary_ja: ttft=0.517s tok/s=35.2 ptok=508 ctok=106
+  writing_ja: ttft=0.174s tok/s=35.42 ptok=84 ctok=178
+  code_ja: ttft=0.122s tok/s=35.41 ptok=73 ctok=198
+
+### Qwen3.8-27B Q4_0 dual split3,7 clean  /models/Qwen3.8-27B-Q4_0.gguf gpus=all ctx=8192 ngl=999 extra=['--tensor-split', '3,7']
+  loaded in 107.6s vram=[{'gpu': 0, 'vram_mib': 4835, 'temp_c': 35, 'power_w': 46.17}, {'gpu': 1, 'vram_mib': 10978, 'temp_c': 40, 'power_w': 48.55}]
+  speed_en: ttft=0.47s tok/s=19.91 ptok=38 ctok=400
+  summary_ja: ttft=1.066s tok/s=20.13 ptok=417 ctok=76
+  writing_ja: ttft=0.504s tok/s=20.02 ptok=74 ctok=153
+  code_ja: ttft=0.482s tok/s=19.95 ptok=61 ctok=225
+
+### Qwen3.8-27B Q4_0 dual split1,1 clean  /models/Qwen3.8-27B-Q4_0.gguf gpus=all ctx=8192 ngl=999 extra=['--tensor-split', '1,1']
+  loaded in 5.4s vram=[{'gpu': 0, 'vram_mib': 7673, 'temp_c': 47, 'power_w': 51.73}, {'gpu': 1, 'vram_mib': 8136, 'temp_c': 45, 'power_w': 48.91}]
+  speed_en: ttft=0.467s tok/s=19.99 ptok=38 ctok=400
+  summary_ja: ttft=1.056s tok/s=20.16 ptok=417 ctok=76
+  writing_ja: ttft=0.514s tok/s=20.06 ptok=74 ctok=153
+  code_ja: ttft=0.481s tok/s=20.01 ptok=61 ctok=225
+
+WROTE /home/masataka/note-llm-bench/results-clean.json
+CLEAN_DONE
