@@ -9,7 +9,23 @@ Raw data, scripts, and test conditions are published for every run, so anyone ca
 
 > Note: The non-English READMEs are AI translations of this file. Numbers and conditions are identical; if wording differs, this English version is the reference.
 
-## Latest result: RTX 3060 12GB, 10 models (2026-12-24)
+## Follow-up: thinking on, 14 tasks, Q4 vs Q8 (2026-12-25)
+
+Re-ran Qwen3.5-9B with thinking enabled on 14 machine-graded tasks (code 6, reasoning 3, Japanese long-form 2, English long-form 2, instruction following 1; ctx 16384, temperature 0).
+
+| Model | Config | Score | Decode | Total time |
+|---|---|---|---|---|
+| Qwen3.5-9B Q4_K_M | 3060 ×1 | 2/14 | 54.1 tok/s | 646s |
+| Qwen3.5-9B Q4_K_M | 3060 ×2, split 1:1 | 2/14 | 55.0 tok/s | 635s |
+| Qwen3.5-9B Q8_0 | 3060 ×1 | 6/14 | 35.8 tok/s | 902s |
+| Qwen3.5-9B Q8_0 | 3060 ×2, split 1:1 | 6/14 | 35.9 tok/s | 898s |
+| Ornith-1.5-35B-A3B Q4_K_M | 3060 ×2 + CPU MoE | 13/14 | 31.7 tok/s | 259s |
+
+Most failures were empty answers: thinking consumed the output token limit before the answer started. Splitting a model that fits on one card across two cards did not make it faster. The MoE model finished fastest and scored highest; its only failure was the Japanese summarization task (empty output).
+
+Full report: [results/2026-12-25-bench-suite.md](results/2026-12-25-bench-suite.md) · Raw data: [data/2026-12-25-bench-suite/](data/2026-12-25-bench-suite/) · Task set: [bench-suite/](bench-suite/)
+
+## RTX 3060 12GB, 10 models (2026-12-24)
 
 One RTX 3060 12GB runs a 9B model at Q4_K_M at about 55 tok/s. That is faster than reading speed, and enough for summarization, drafting, and simple code generation.
 A 14B model also fits in 12GB, at about 35 tok/s. A 27B model needs two 3060s and runs at about 20 tok/s.
