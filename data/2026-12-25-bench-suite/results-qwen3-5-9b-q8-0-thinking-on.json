@@ -1,0 +1,282 @@
+{
+ "label": "Qwen3.5-9B Q8_0",
+ "model": "/models3/Qwen3.5-9B-Q8_0.gguf",
+ "gpu": "device=1",
+ "ctx": 16384,
+ "thinking": "on",
+ "suite_version": "1.0.0",
+ "started_at": "2026-12-25 19:02:48 JST",
+ "gpu_before": [
+  {
+   "gpu": 0,
+   "vram_mib": 2,
+   "temp_c": 31,
+   "power_w": 17.72
+  },
+  {
+   "gpu": 1,
+   "vram_mib": 30,
+   "temp_c": 51,
+   "power_w": 26.98
+  }
+ ],
+ "tasks": {
+  "code01_interval_merge": {
+   "ttft_s": 0.173,
+   "total_s": 63.29,
+   "prompt_tokens": 64,
+   "completion_tokens": 2270,
+   "gen_tok_s": 35.87,
+   "reasoning_chars": 7824,
+   "output": "```python\ndef merge_intervals(intervals):\n    if not intervals:\n        return []\n    \n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    \n    for start, end in intervals[1:]:\n        last_start, last_end = merged[-1]\n        \n        if start <= last_end:\n            merged[-1] = [last_start, max(last_end, end)]\n        else:\n            merged.append([start, end])\n            \n    return merged\n```",
+   "score": {
+    "pass": true
+   },
+   "category": "code"
+  },
+  "code02_lru": {
+   "ttft_s": 0.237,
+   "total_s": 83.86,
+   "prompt_tokens": 69,
+   "completion_tokens": 3000,
+   "gen_tok_s": 35.77,
+   "reasoning_chars": 11215,
+   "output": "",
+   "score": {
+    "pass": false,
+    "error": "NameError: name 'LRUCache' is not defined"
+   },
+   "category": "code"
+  },
+  "code03_bugfix": {
+   "ttft_s": 0.259,
+   "total_s": 69.91,
+   "prompt_tokens": 106,
+   "completion_tokens": 2500,
+   "gen_tok_s": 35.76,
+   "reasoning_chars": 8188,
+   "output": "",
+   "score": {
+    "pass": false,
+    "error": "NameError: name 'second_largest' is not defined"
+   },
+   "category": "code"
+  },
+  "code04_parse_log": {
+   "ttft_s": 0.253,
+   "total_s": 22.47,
+   "prompt_tokens": 106,
+   "completion_tokens": 801,
+   "gen_tok_s": 35.65,
+   "reasoning_chars": 2602,
+   "output": "```python\ndef parse_log(lines):\n    valid_levels = {'DEBUG', 'INFO', 'WARN', 'ERROR'}\n    counts = {}\n    for line in lines:\n        parts = line.split()\n        if len(parts) >= 3 and parts[1] in valid_levels:\n            level = parts[1]\n            counts[level] = counts.get(level, 0) + 1\n    return counts\n```",
+   "score": {
+    "pass": true
+   },
+   "category": "code"
+  },
+  "code05_dp": {
+   "ttft_s": 0.201,
+   "total_s": 83.79,
+   "prompt_tokens": 69,
+   "completion_tokens": 3000,
+   "gen_tok_s": 35.8,
+   "reasoning_chars": 10076,
+   "output": "",
+   "score": {
+    "pass": false,
+    "error": "NameError: name 'min_coins' is not defined"
+   },
+   "category": "code"
+  },
+  "code06_refactor": {
+   "ttft_s": 0.256,
+   "total_s": 50.67,
+   "prompt_tokens": 64,
+   "completion_tokens": 1812,
+   "gen_tok_s": 35.76,
+   "reasoning_chars": 7143,
+   "output": "```python\ndef group_by_first_letter(words):\n    result = {}\n    for word in words:\n        if not word:\n            continue\n        key = word[0].lower()\n        if key not in result:\n            result[key] = []\n        result[key].append(word)\n    for key in result:\n        result[key].sort()\n    return result\n```",
+   "score": {
+    "pass": true
+   },
+   "category": "code"
+  },
+  "reason01": {
+   "ttft_s": 0.222,
+   "total_s": 37.69,
+   "prompt_tokens": 74,
+   "completion_tokens": 1350,
+   "gen_tok_s": 35.81,
+   "reasoning_chars": 2697,
+   "output": "To find the average speed for the whole trip, we must use the formula:\n\n$$ \\text{Average Speed} = \\frac{\\text{Total Distance}}{\\text{Total Time}} $$\n\n**Step 1: Calculate the total distance.**\nThe train travels 120 km in the first part and 120 km in the second part.\n$$ \\text{Total Distance} = 120 \\text{ km} + 120 \\text{ km} = 240 \\text{ km} $$\n\n**Step 2: Calculate the time taken for each part of the trip.**\nTime is calculated as $\\text{Distance} / \\text{Speed}$.\n\n*   **First part:**\n    $$ \\text{Time}_1 = \\frac{120 \\text{ km}}{60 \\text{ km/h}} = 2 \\text{ hours} $$\n\n*   **Second part:**\n    $$ \\text{Time}_2 = \\frac{120 \\text{ km}}{40 \\text{ km/h}} = 3 \\text{ hours} $$\n\n**Step 3: Calculate the total time.**\n$$ \\text{Total Time} = 2 \\text{ hours} + 3 \\text{ hours} = 5 \\text{ hours} $$\n\n**Step 4: Calculate the average speed.**\n$$ \\text{Average Speed} = \\frac{240 \\text{ km}}{5 \\text{ hours}} = 48 \\text{ km/h} $$\n\nANSWER: 48",
+   "score": {
+    "pass": true,
+    "got": "48"
+   },
+   "category": "reasoning"
+  },
+  "reason02": {
+   "ttft_s": 0.216,
+   "total_s": 69.88,
+   "prompt_tokens": 75,
+   "completion_tokens": 2500,
+   "gen_tok_s": 35.78,
+   "reasoning_chars": 8313,
+   "output": "",
+   "score": {
+    "pass": false,
+    "got": ""
+   },
+   "category": "reasoning"
+  },
+  "reason03": {
+   "ttft_s": 0.241,
+   "total_s": 48.05,
+   "prompt_tokens": 66,
+   "completion_tokens": 1720,
+   "gen_tok_s": 35.8,
+   "reasoning_chars": 5154,
+   "output": "Step 1: Determine the production rate of a single machine.\nIf 5 machines take 5 minutes to make 5 widgets, we can determine how long it takes one machine to make one widget. Since the machines work simultaneously, each machine is responsible for making 1 widget. Therefore, 1 machine takes 5 minutes to make 1 widget.\n\nStep 2: Apply this rate to the new scenario.\nWe now have 100 machines and need to make 100 widgets. Since each machine takes 5 minutes to make 1 widget, 100 machines working simultaneously will each produce 1 widget in 5 minutes.\n\nStep 3: Conclusion.\nBecause the number of machines (100) matches the number of widgets (100), the time required remains the same as the time required for a single machine to make a single widget.\n\nANSWER: 5",
+   "score": {
+    "pass": true,
+    "got": "5"
+   },
+   "category": "reasoning"
+  },
+  "ja_long_summary": {
+   "ttft_s": 0.329,
+   "total_s": 83.99,
+   "prompt_tokens": 273,
+   "completion_tokens": 3000,
+   "gen_tok_s": 35.72,
+   "reasoning_chars": 6394,
+   "output": "",
+   "score": {
+    "chars": 0,
+    "chars_ok": true,
+    "included": {
+     "3割": false,
+     "68歳": false,
+     "4割": false,
+     "12%": false
+    },
+    "pass": false
+   },
+   "category": "ja_long"
+  },
+  "ja_long_write": {
+   "ttft_s": 0.254,
+   "total_s": 83.89,
+   "prompt_tokens": 71,
+   "completion_tokens": 3000,
+   "gen_tok_s": 35.76,
+   "reasoning_chars": 7143,
+   "output": "",
+   "score": {
+    "chars": 0,
+    "chars_ok": false,
+    "pass": false
+   },
+   "category": "ja_long"
+  },
+  "en_long_summary": {
+   "ttft_s": 0.324,
+   "total_s": 83.97,
+   "prompt_tokens": 220,
+   "completion_tokens": 3000,
+   "gen_tok_s": 35.73,
+   "reasoning_chars": 9990,
+   "output": "",
+   "score": {
+    "words": 0,
+    "words_ok": true,
+    "included": {
+     "30": false,
+     "68": false,
+     "40": false,
+     "12": false
+    },
+    "pass": false
+   },
+   "category": "en_long"
+  },
+  "en_long_write": {
+   "ttft_s": 0.244,
+   "total_s": 83.85,
+   "prompt_tokens": 60,
+   "completion_tokens": 3000,
+   "gen_tok_s": 35.78,
+   "reasoning_chars": 15420,
+   "output": "",
+   "score": {
+    "words": 0,
+    "words_ok": false,
+    "pass": false
+   },
+   "category": "en_long"
+  },
+  "json01": {
+   "ttft_s": 0.243,
+   "total_s": 36.3,
+   "prompt_tokens": 60,
+   "completion_tokens": 1300,
+   "gen_tok_s": 35.82,
+   "reasoning_chars": 4715,
+   "output": "{\"city\": \"Tokyo\", \"population_millions\": 14.0, \"languages\": [\"Japanese\", \"English\"]}",
+   "score": {
+    "pass": true,
+    "keys": [
+     "city",
+     "population_millions",
+     "languages"
+    ]
+   },
+   "category": "instruction"
+  }
+ },
+ "load_s": 17.4,
+ "started": true,
+ "vram_loaded": [
+  {
+   "gpu": 0,
+   "vram_mib": 2,
+   "temp_c": 31,
+   "power_w": 17.52
+  },
+  {
+   "gpu": 1,
+   "vram_mib": 8896,
+   "temp_c": 47,
+   "power_w": 48.21
+  }
+ ],
+ "max_vram_mib": {
+  "0": 2,
+  "1": 8900
+ },
+ "max_temp_c": {
+  "0": 32,
+  "1": 64
+ },
+ "max_power_w": {
+  "0": 17.86,
+  "1": 140.26
+ },
+ "avg_power_w": 78.6,
+ "gpu_after": [
+  {
+   "gpu": 0,
+   "vram_mib": 2,
+   "temp_c": 32,
+   "power_w": 17.56
+  },
+  {
+   "gpu": 1,
+   "vram_mib": 30,
+   "temp_c": 51,
+   "power_w": 33.34
+  }
+ ],
+ "finished_at": "2026-12-25 19:18:12 JST"
+}

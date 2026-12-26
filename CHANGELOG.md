@@ -2,6 +2,14 @@
 
 Newest first. One entry per measurement run.
 
+## 2026-12-25 — Bench suite v1: thinking on, 14 tasks
+
+- Follow-up to the Q4 vs Q8 question: 14 machine-graded tasks (code 6, reasoning 3, Japanese long-form 2, English long-form 2, instruction following 1), thinking on, ctx16384, temperature 0, fixed seed.
+- Qwen3.5-9B Q4_K_M: 2/14 at 54.1 tok/s (dual-GPU split: 2/14, 55.0 tok/s). Q8_0: 6/14 at 35.8 tok/s (dual: 6/14, 35.9 tok/s). Ornith-1.5-35B-A3B Q4_K_M (dual + CPU-MoE): 13/14 at 31.7 tok/s, fastest total time (259s).
+- Most failures were empty outputs: thinking consumed the output token budget before an answer was produced. The score measures quantization quality plus thinking-length/output-budget fit.
+- Splitting a model that already fits on one 12GB card across two GPUs did not speed it up.
+- Data: [data/2026-12-25-bench-suite/](data/2026-12-25-bench-suite/) · Report (Japanese): [results/2026-12-25-bench-suite.md](results/2026-12-25-bench-suite.md)
+
 ## 2026-12-24 — License: MITNC-1.0
 
 - Applied the MIT + NO CLAUDE License (MITNC-1.0, SPDX: `LicenseRef-MITNC-1.0`):

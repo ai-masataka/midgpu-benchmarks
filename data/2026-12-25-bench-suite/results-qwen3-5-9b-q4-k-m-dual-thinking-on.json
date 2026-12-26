@@ -1,0 +1,282 @@
+{
+ "label": "Qwen3.5-9B Q4_K_M dual",
+ "model": "/models/Qwen3.5-9B-Q4_K_M.gguf",
+ "gpu": "all",
+ "ctx": 16384,
+ "thinking": "on",
+ "tensor_split": "1,1",
+ "cpu_moe": false,
+ "suite_version": "1.0.0",
+ "started_at": "2026-12-25 19:35:07 JST",
+ "gpu_before": [
+  {
+   "gpu": 0,
+   "vram_mib": 2,
+   "temp_c": 47,
+   "power_w": 41.77
+  },
+  {
+   "gpu": 1,
+   "vram_mib": 30,
+   "temp_c": 53,
+   "power_w": 30.46
+  }
+ ],
+ "tasks": {
+  "code01_interval_merge": {
+   "ttft_s": 0.178,
+   "total_s": 45.32,
+   "prompt_tokens": 64,
+   "completion_tokens": 2500,
+   "gen_tok_s": 55.16,
+   "reasoning_chars": 9177,
+   "output": "",
+   "score": {
+    "pass": false,
+    "error": "NameError: name 'merge_intervals' is not defined"
+   },
+   "category": "code"
+  },
+  "code02_lru": {
+   "ttft_s": 0.24,
+   "total_s": 54.53,
+   "prompt_tokens": 69,
+   "completion_tokens": 3000,
+   "gen_tok_s": 55.02,
+   "reasoning_chars": 11321,
+   "output": "",
+   "score": {
+    "pass": false,
+    "error": "NameError: name 'LRUCache' is not defined"
+   },
+   "category": "code"
+  },
+  "code03_bugfix": {
+   "ttft_s": 0.261,
+   "total_s": 45.43,
+   "prompt_tokens": 106,
+   "completion_tokens": 2500,
+   "gen_tok_s": 55.03,
+   "reasoning_chars": 7845,
+   "output": "",
+   "score": {
+    "pass": false,
+    "error": "NameError: name 'second_largest' is not defined"
+   },
+   "category": "code"
+  },
+  "code04_parse_log": {
+   "ttft_s": 0.242,
+   "total_s": 21.97,
+   "prompt_tokens": 106,
+   "completion_tokens": 1207,
+   "gen_tok_s": 54.94,
+   "reasoning_chars": 3789,
+   "output": "```python\ndef parse_log(lines):\n    valid_levels = {'DEBUG', 'INFO', 'WARN', 'ERROR'}\n    counts = {}\n    for line in lines:\n        parts = line.split()\n        if len(parts) >= 3:\n            level = parts[1]\n            if level in valid_levels:\n                counts[level] = counts.get(level, 0) + 1\n    return counts\n```",
+   "score": {
+    "pass": true
+   },
+   "category": "code"
+  },
+  "code05_dp": {
+   "ttft_s": 0.205,
+   "total_s": 54.47,
+   "prompt_tokens": 69,
+   "completion_tokens": 3000,
+   "gen_tok_s": 55.07,
+   "reasoning_chars": 9868,
+   "output": "",
+   "score": {
+    "pass": false,
+    "error": "NameError: name 'min_coins' is not defined"
+   },
+   "category": "code"
+  },
+  "code06_refactor": {
+   "ttft_s": 0.234,
+   "total_s": 54.51,
+   "prompt_tokens": 64,
+   "completion_tokens": 3000,
+   "gen_tok_s": 55.04,
+   "reasoning_chars": 11646,
+   "output": "",
+   "score": {
+    "pass": false,
+    "error": "NameError: name 'group_by_first_letter' is not defined"
+   },
+   "category": "code"
+  },
+  "reason01": {
+   "ttft_s": 0.236,
+   "total_s": 22.76,
+   "prompt_tokens": 74,
+   "completion_tokens": 1252,
+   "gen_tok_s": 55.01,
+   "reasoning_chars": 2439,
+   "output": "To find the average speed for the whole trip, we must use the formula:\n\n$$ \\text{Average Speed} = \\frac{\\text{Total Distance}}{\\text{Total Time}} $$\n\n**Step 1: Calculate the time taken for the first part of the trip.**\n*   Distance 1 = 120 km\n*   Speed 1 = 60 km/h\n*   Time 1 = $\\frac{120 \\text{ km}}{60 \\text{ km/h}} = 2$ hours\n\n**Step 2: Calculate the time taken for the second part of the trip.**\n*   Distance 2 = 120 km\n*   Speed 2 = 40 km/h\n*   Time 2 = $\\frac{120 \\text{ km}}{40 \\text{ km/h}} = 3$ hours\n\n**Step 3: Calculate the total distance.**\n*   Total Distance = $120 \\text{ km} + 120 \\text{ km} = 240$ km\n\n**Step 4: Calculate the total time.**\n*   Total Time = $2 \\text{ hours} + 3 \\text{ hours} = 5$ hours\n\n**Step 5: Calculate the average speed.**\n*   Average Speed = $\\frac{240 \\text{ km}}{5 \\text{ hours}} = 48$ km/h\n\nANSWER: 48",
+   "score": {
+    "pass": true,
+    "got": "48"
+   },
+   "category": "reasoning"
+  },
+  "reason02": {
+   "ttft_s": 0.198,
+   "total_s": 45.37,
+   "prompt_tokens": 75,
+   "completion_tokens": 2500,
+   "gen_tok_s": 55.1,
+   "reasoning_chars": 8532,
+   "output": "",
+   "score": {
+    "pass": false,
+    "got": ""
+   },
+   "category": "reasoning"
+  },
+  "reason03": {
+   "ttft_s": 0.224,
+   "total_s": 45.37,
+   "prompt_tokens": 66,
+   "completion_tokens": 2500,
+   "gen_tok_s": 55.1,
+   "reasoning_chars": 8230,
+   "output": "",
+   "score": {
+    "pass": false,
+    "got": ""
+   },
+   "category": "reasoning"
+  },
+  "ja_long_summary": {
+   "ttft_s": 0.336,
+   "total_s": 54.71,
+   "prompt_tokens": 273,
+   "completion_tokens": 3000,
+   "gen_tok_s": 54.84,
+   "reasoning_chars": 7251,
+   "output": "",
+   "score": {
+    "chars": 0,
+    "chars_ok": true,
+    "included": {
+     "3割": false,
+     "68歳": false,
+     "4割": false,
+     "12%": false
+    },
+    "pass": false
+   },
+   "category": "ja_long"
+  },
+  "ja_long_write": {
+   "ttft_s": 0.238,
+   "total_s": 54.61,
+   "prompt_tokens": 71,
+   "completion_tokens": 3000,
+   "gen_tok_s": 54.93,
+   "reasoning_chars": 7255,
+   "output": "",
+   "score": {
+    "chars": 0,
+    "chars_ok": false,
+    "pass": false
+   },
+   "category": "ja_long"
+  },
+  "en_long_summary": {
+   "ttft_s": 0.315,
+   "total_s": 54.62,
+   "prompt_tokens": 220,
+   "completion_tokens": 3000,
+   "gen_tok_s": 54.92,
+   "reasoning_chars": 9841,
+   "output": "",
+   "score": {
+    "words": 0,
+    "words_ok": true,
+    "included": {
+     "30": false,
+     "68": false,
+     "40": false,
+     "12": false
+    },
+    "pass": false
+   },
+   "category": "en_long"
+  },
+  "en_long_write": {
+   "ttft_s": 0.234,
+   "total_s": 54.51,
+   "prompt_tokens": 60,
+   "completion_tokens": 3000,
+   "gen_tok_s": 55.04,
+   "reasoning_chars": 15461,
+   "output": "",
+   "score": {
+    "words": 0,
+    "words_ok": false,
+    "pass": false
+   },
+   "category": "en_long"
+  },
+  "json01": {
+   "ttft_s": 0.231,
+   "total_s": 27.27,
+   "prompt_tokens": 60,
+   "completion_tokens": 1500,
+   "gen_tok_s": 55.0,
+   "reasoning_chars": 6074,
+   "output": "",
+   "score": {
+    "pass": false,
+    "error": "Expecting value: line 1 column 1 (char 0)"
+   },
+   "category": "instruction"
+  }
+ },
+ "load_s": 3.6,
+ "started": true,
+ "vram_loaded": [
+  {
+   "gpu": 0,
+   "vram_mib": 2831,
+   "temp_c": 46,
+   "power_w": 49.17
+  },
+  {
+   "gpu": 1,
+   "vram_mib": 3330,
+   "temp_c": 53,
+   "power_w": 45.25
+  }
+ ],
+ "max_vram_mib": {
+  "0": 2837,
+  "1": 3336
+ },
+ "max_temp_c": {
+  "0": 59,
+  "1": 66
+ },
+ "max_power_w": {
+  "0": 114.17,
+  "1": 125.65
+ },
+ "avg_power_w": 118.5,
+ "gpu_after": [
+  {
+   "gpu": 0,
+   "vram_mib": 2,
+   "temp_c": 49,
+   "power_w": 30.3
+  },
+  {
+   "gpu": 1,
+   "vram_mib": 30,
+   "temp_c": 58,
+   "power_w": 34.42
+  }
+ ],
+ "finished_at": "2026-12-25 19:45:51 JST"
+}

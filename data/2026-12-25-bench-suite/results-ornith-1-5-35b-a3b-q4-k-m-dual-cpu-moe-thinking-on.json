@@ -1,0 +1,281 @@
+{
+ "label": "Ornith-1.5-35B-A3B Q4_K_M dual cpu-moe",
+ "model": "/models2/Ornith-1.5-35B-A3B-Q4_K_M.gguf",
+ "gpu": "all",
+ "ctx": 16384,
+ "thinking": "on",
+ "tensor_split": "3,7",
+ "cpu_moe": true,
+ "suite_version": "1.0.0",
+ "started_at": "2026-12-25 19:45:51 JST",
+ "gpu_before": [
+  {
+   "gpu": 0,
+   "vram_mib": 2,
+   "temp_c": 49,
+   "power_w": 30.3
+  },
+  {
+   "gpu": 1,
+   "vram_mib": 30,
+   "temp_c": 55,
+   "power_w": 34.42
+  }
+ ],
+ "tasks": {
+  "code01_interval_merge": {
+   "ttft_s": 1.408,
+   "total_s": 5.92,
+   "prompt_tokens": 64,
+   "completion_tokens": 156,
+   "gen_tok_s": 26.36,
+   "reasoning_chars": 234,
+   "output": "```python\ndef merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0][:]]\n    for start, end in intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n```",
+   "score": {
+    "pass": true
+   },
+   "category": "code"
+  },
+  "code02_lru": {
+   "ttft_s": 1.42,
+   "total_s": 13.58,
+   "prompt_tokens": 69,
+   "completion_tokens": 435,
+   "gen_tok_s": 32.04,
+   "reasoning_chars": 225,
+   "output": "```python\nclass Node:\n    __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n\n    def __init__(self, key=0, value=0):\n        self.key = key\n        self.value = value\n        self.prev = None\n        self.next = None\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = {}\n        self.head = Node()  # dummy head (most recently used)\n        self.tail = Node()  # dummy tail (least recently used)\n        self.head.next = self.tail\n        self.tail.prev = self.head\n\n    def _remove(self, node):\n        node.prev.next = node.next\n        node.next.prev = node.prev\n\n    def _insert_front(self, node):\n        node.next = self.head.next\n        node.prev = self.head\n        self.head.next.prev = node\n        self.head.next = node\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        node = self.cache[key]\n        self._remove(node)\n        self._insert_front(node)\n        return node.value\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            node = self.cache[key]\n            node.value = value\n            self._remove(node)\n            self._insert_front(node)\n            return\n        if len(self.cache) >= self.capacity:\n            lru = self.tail.prev\n            self._remove(lru)\n            del self.cache[lru.key]\n        node = Node(key, value)\n        self.cache[key] = node\n        self._insert_front(node)\n```",
+   "score": {
+    "pass": true
+   },
+   "category": "code"
+  },
+  "code03_bugfix": {
+   "ttft_s": 1.691,
+   "total_s": 27.86,
+   "prompt_tokens": 106,
+   "completion_tokens": 952,
+   "gen_tok_s": 34.17,
+   "reasoning_chars": 2650,
+   "output": "```python\ndef second_largest(nums):\n    largest = second = float('-inf')\n    for n in nums:\n        if n > largest:\n            second = largest\n            largest = n\n        elif n > second and n != largest:\n            second = n\n    return second if second != float('-inf') else None\n```",
+   "score": {
+    "pass": true
+   },
+   "category": "code"
+  },
+  "code04_parse_log": {
+   "ttft_s": 1.626,
+   "total_s": 7.03,
+   "prompt_tokens": 106,
+   "completion_tokens": 199,
+   "gen_tok_s": 28.3,
+   "reasoning_chars": 335,
+   "output": "```python\ndef parse_log(lines):\n    valid_levels = {\"DEBUG\", \"INFO\", \"WARN\", \"ERROR\"}\n    counts = {}\n    for line in lines:\n        parts = line.split()\n        if len(parts) < 3:\n            continue\n        level = parts[1]\n        if level not in valid_levels:\n            continue\n        counts[level] = counts.get(level, 0) + 1\n    return counts\n```",
+   "score": {
+    "pass": true
+   },
+   "category": "code"
+  },
+  "code05_dp": {
+   "ttft_s": 1.379,
+   "total_s": 5.98,
+   "prompt_tokens": 69,
+   "completion_tokens": 172,
+   "gen_tok_s": 28.76,
+   "reasoning_chars": 264,
+   "output": "```python\ndef min_coins(coins, amount):\n    INF = float('inf')\n    dp = [0] + [INF] * amount\n    for i in range(1, amount + 1):\n        for c in coins:\n            if c <= i and dp[i - c] + 1 < dp[i]:\n                dp[i] = dp[i - c] + 1\n    return dp[amount] if dp[amount] != INF else -1\n```",
+   "score": {
+    "pass": true
+   },
+   "category": "code"
+  },
+  "code06_refactor": {
+   "ttft_s": 1.267,
+   "total_s": 4.82,
+   "prompt_tokens": 64,
+   "completion_tokens": 131,
+   "gen_tok_s": 27.2,
+   "reasoning_chars": 236,
+   "output": "```python\ndef group_by_first_letter(words):\n    result = {}\n    for word in words:\n        if word:\n            key = word[0].lower()\n            result.setdefault(key, []).append(word)\n    for key in result:\n        result[key].sort()\n    return result\n```",
+   "score": {
+    "pass": true
+   },
+   "category": "code"
+  },
+  "reason01": {
+   "ttft_s": 1.348,
+   "total_s": 10.97,
+   "prompt_tokens": 74,
+   "completion_tokens": 354,
+   "gen_tok_s": 32.27,
+   "reasoning_chars": 298,
+   "output": "## Step by Step\n\n**Step 1: Find the time for the first segment.**\n$$t_1 = \\frac{120 \\text{ km}}{60 \\text{ km/h}} = 2 \\text{ hours}$$\n\n**Step 2: Find the time for the second segment.**\n$$t_2 = \\frac{120 \\text{ km}}{40 \\text{ km/h}} = 3 \\text{ hours}$$\n\n**Step 3: Calculate total distance.**\n$$d_{total} = 120 + 120 = 240 \\text{ km}$$\n\n**Step 4: Calculate total time.**\n$$t_{total} = 2 + 3 = 5 \\text{ hours}$$\n\n**Step 5: Calculate average speed.**\n$$v_{avg} = \\frac{d_{total}}{t_{total}} = \\frac{240}{5} = 48 \\text{ km/h}$$\n\nANSWER: 48",
+   "score": {
+    "pass": true,
+    "got": "48"
+   },
+   "category": "reasoning"
+  },
+  "reason02": {
+   "ttft_s": 1.366,
+   "total_s": 22.55,
+   "prompt_tokens": 75,
+   "completion_tokens": 785,
+   "gen_tok_s": 34.81,
+   "reasoning_chars": 1842,
+   "output": "## Step-by-Step Reasoning\n\n**Setup:** Three boxes contain apples only, oranges only, and a mix of both. Every label is *wrong*.\n\n**Key insight:** The box labeled **\"Mixed\"** cannot actually contain mixed fruit (since its label is wrong). So it must contain *either only apples or only oranges*. This is the crucial advantage — drawing one fruit from this box immediately reveals its full contents.\n\n**Draw from the \"Mixed\" box.** Suppose you pull out an **apple**. Then:\n- The \"Mixed\" box = **apples** (it can't be mixed, and you found an apple).\n\n**Now deduce the other two boxes** using the rule that all labels are wrong:\n\n- The box labeled **\"Oranges\"** cannot contain oranges. Apples are already taken. So it must contain the **mixed** fruit.\n- The box labeled **\"Apples\"** cannot contain apples. By elimination, it must contain **oranges**.\n\n**Verification (all labels wrong):**\n- Labeled \"Apples\" → oranges ✓\n- Labeled \"Oranges\" → mixed ✓\n- Labeled \"Mixed\" → apples ✓\n\nIf instead you'd drawn an orange from the \"Mixed\" box, the same logic would flip the roles, and you'd still determine everything. The single draw is enough because the \"Mixed\" box's guaranteed single-fruit nature unlocks the rest through the \"all labels wrong\" constraint.\n\nANSWER: Mixed",
+   "score": {
+    "pass": true,
+    "got": "Mixed"
+   },
+   "category": "reasoning"
+  },
+  "reason03": {
+   "ttft_s": 1.309,
+   "total_s": 8.89,
+   "prompt_tokens": 66,
+   "completion_tokens": 279,
+   "gen_tok_s": 31.37,
+   "reasoning_chars": 348,
+   "output": "## Step-by-Step Reasoning\n\n**Step 1: Find the rate of one machine.**\n\nIf 5 machines make 5 widgets in 5 minutes, then each machine is making widgets independently.\n\nSince 5 machines produce 5 widgets in 5 minutes, each machine produces **1 widget in 5 minutes**.\n\n**Step 2: Apply this to 100 machines.**\n\nWith 100 machines working simultaneously, each machine makes 1 widget. So 100 machines make 100 widgets.\n\nSince each machine takes 5 minutes to make its 1 widget, and they all work at the same time, the total time is still **5 minutes**.\n\nThe key insight: adding more machines doesn't slow down the process — each machine just makes its own widget in parallel.\n\nANSWER: 5",
+   "score": {
+    "pass": true,
+    "got": "5"
+   },
+   "category": "reasoning"
+  },
+  "ja_long_summary": {
+   "ttft_s": 1.765,
+   "total_s": 83.54,
+   "prompt_tokens": 273,
+   "completion_tokens": 3000,
+   "gen_tok_s": 35.91,
+   "reasoning_chars": 4117,
+   "output": "",
+   "score": {
+    "chars": 0,
+    "chars_ok": true,
+    "included": {
+     "3割": false,
+     "68歳": false,
+     "4割": false,
+     "12%": false
+    },
+    "pass": false
+   },
+   "category": "ja_long"
+  },
+  "ja_long_write": {
+   "ttft_s": 1.288,
+   "total_s": 27.56,
+   "prompt_tokens": 71,
+   "completion_tokens": 963,
+   "gen_tok_s": 34.95,
+   "reasoning_chars": 1838,
+   "output": "クラウドサービスが主流を占める中、なぜわざわざ自宅のPCでAIを動かすのか。この問いには、単なる技術的な興味を超えた、個人のデータや計算リソースへの関心が背景にある。AIを自分の手元に置くことの意味を考えると、その価値が見えてくる。\n\nまず第一に挙げられるのは、プライバシーの保護だ。チャットボットや生成AIに個人の情報や仕事を預けると、そのデータが外部のサーバーに送信・保存される。自宅のPCでローカルにAIを動かせば、こうしたデータの外流出リスクを最小限に抑えられる。医療や法務など機密性の高い処理ほど、この利点は大きい。\n\n第二に、いつでもどこでも利用できる安定性がある。インターネット接続が途切れたり、サーバーが混雑しても、自分のPCがあれば遅延なくAIを使える。特に高速な通信環境が確保できない場所や、大量の処理を長時間行う場合には、ローカル環境が大きな強みとなる。\n\n一方で忘れてならないのが、ハードウェアへの制約だ。高性能なAIを動かすには、十分な容量のGPUとメモリが必要で、そのためのコストは決して小さいではない。また、モデルの更新や設定には一定の知識が求められる。気軽に使えるクラウドと比べ、敷居が高いのは否めない。\n\n結論として、自宅のPCでAIを動かすことは、プライバシーと安定性という二つの大きな価値を提供する。ただし、それは適切なハードウェア投資と知識を前提とした選択だ。自分のニーズに合えば、AIをより自分らしいものにする一歩になるだろう。",
+   "score": {
+    "chars": 635,
+    "chars_ok": true,
+    "pass": true
+   },
+   "category": "ja_long"
+  },
+  "en_long_summary": {
+   "ttft_s": 1.795,
+   "total_s": 9.24,
+   "prompt_tokens": 220,
+   "completion_tokens": 271,
+   "gen_tok_s": 29.34,
+   "reasoning_chars": 481,
+   "output": "Small towns are losing shops steadily, with main-street store numbers falling roughly 30 percent over ten years and the average owner now 68. Younger owners are opening weekend-only shops in vacant units, drawn by low rents and local ties. The municipality covers half of renovation costs and part of the first year's rent, but complicated paperwork limits take-up to only 40 percent of target. Shop associations are testing a two-layer model: weekday delivery and welfare checks for elderly residents, plus weekend markets run by new owners. Experts argue a shopping street should be judged by its density as local infrastructure rather than total sales; shops offering delivery saw sales rise 12 percent year on year. The next challenge is workload, with shared delivery systems in focus.",
+   "score": {
+    "words": 126,
+    "words_ok": true,
+    "included": {
+     "30": true,
+     "68": true,
+     "40": true,
+     "12": true
+    },
+    "pass": true
+   },
+   "category": "en_long"
+  },
+  "en_long_write": {
+   "ttft_s": 1.277,
+   "total_s": 17.69,
+   "prompt_tokens": 60,
+   "completion_tokens": 612,
+   "gen_tok_s": 34.59,
+   "reasoning_chars": 472,
+   "output": "Running AI models on your own PC has transformed from a niche hobby into a meaningful choice for millions of users worldwide. As artificial intelligence becomes woven into daily life, most people interact with it through cloud services operated by large corporations. These platforms require internet connections, store your data, and subject your queries to corporate policies. Running models locally offers a compelling alternative, putting genuine control back into the hands of the individual.\n\nOne of the most significant advantages of local AI is privacy. When you use a cloud-based assistant, your questions, documents, and conversations travel across the internet and land on someone else's servers. Companies may log this data, train on it, or expose it to breaches. In contrast, a model running on your own machine never sends your information anywhere. Everything stays on your hardware, which means sensitive material—financial records, personal notes, or confidential work—remains entirely yours. For anyone concerned about surveillance or data exploitation, this local approach provides a rare sanctuary of digital autonomy.\n\nA second advantage is freedom and reliability. Local models work without an internet connection, so you can generate text, analyze images, or write code even in remote locations or during outages. There are no rate limits, subscription fees, or sudden policy changes that might restrict what you can do. You can experiment with different models, fine-tune them for your needs, and use them indefinitely without paying per request. This independence encourages learning and creativity, as users are free to explore without corporate gatekeeping or recurring costs.\n\nHowever, this approach carries a notable limitation: hardware demands. Running capable models locally requires a powerful computer, particularly a graphics card with ample memory. High-end components are expensive, and even then, performance may lag behind sophisticated cloud services. Additionally, local models are often smaller and less capable than the largest proprietary systems, and setting them up demands technical knowledge that can intimidate casual users. These barriers mean local AI is not equally accessible to everyone.\n\nIn conclusion, running AI models on your own PC offers meaningful benefits in privacy, freedom, and cost, even as it demands capable hardware and technical effort. The trade-off is clear: you sacrifice some convenience and raw power in exchange for control over your data and your tools. For those who value independence and confidentiality, the investment is worthwhile. As hardware becomes more affordable and software more user-friendly, local AI may soon become the norm rather than the exception, reshaping how we relate to the technology that shapes our lives.",
+   "score": {
+    "words": 418,
+    "words_ok": true,
+    "pass": true
+   },
+   "category": "en_long"
+  },
+  "json01": {
+   "ttft_s": 1.274,
+   "total_s": 13.55,
+   "prompt_tokens": 60,
+   "completion_tokens": 449,
+   "gen_tok_s": 33.14,
+   "reasoning_chars": 1804,
+   "output": "{\n  \"city\": \"Tokyo\",\n  \"population_millions\": 13.5,\n  \"languages\": [\"Japanese\", \"Korean\"]\n}",
+   "score": {
+    "pass": true,
+    "keys": [
+     "city",
+     "population_millions",
+     "languages"
+    ]
+   },
+   "category": "instruction"
+  }
+ },
+ "load_s": 15.3,
+ "started": true,
+ "vram_loaded": [
+  {
+   "gpu": 0,
+   "vram_mib": 1009,
+   "temp_c": 45,
+   "power_w": 39.34
+  },
+  {
+   "gpu": 1,
+   "vram_mib": 1500,
+   "temp_c": 51,
+   "power_w": 38.8
+  }
+ ],
+ "max_vram_mib": {
+  "0": 1029,
+  "1": 1518
+ },
+ "max_temp_c": {
+  "0": 46,
+  "1": 53
+ },
+ "max_power_w": {
+  "0": 61.38,
+  "1": 55.13
+ },
+ "avg_power_w": 48.8,
+ "gpu_after": [
+  {
+   "gpu": 0,
+   "vram_mib": 2,
+   "temp_c": 34,
+   "power_w": 33.51
+  },
+  {
+   "gpu": 1,
+   "vram_mib": 30,
+   "temp_c": 41,
+   "power_w": 34.53
+  }
+ ],
+ "finished_at": "2026-12-25 19:50:31 JST"
+}
